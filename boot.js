@@ -1,4 +1,4 @@
-/* Portal SKT BPG 2027: pemuat PWA.
+/* MERCU · SKT BPG 2027: pemuat PWA.
    Antara muka diambil terus daripada Apps Script (satu sumber), disimpan dalam peranti
    supaya portal boleh dibuka tanpa internet. */
 (function () {
@@ -37,7 +37,7 @@
   }
   function fetchShell(h) {
     return post({op: 'pwa', fn: 'shell', h: h || ''}).then(function (r) {
-      if (!r || r.error) throw new Error((r && r.error) || 'Portal tidak dapat dimuatkan.');
+      if (!r || r.error) throw new Error((r && r.error) || 'MERCU tidak dapat dimuatkan.');
       return r;
     });
   }
@@ -46,7 +46,7 @@
     '<link rel="icon" href="icons/icon-32.png">' +
     '<link rel="apple-touch-icon" href="icons/icon-180.png">' +
     '<meta name="apple-mobile-web-app-capable" content="yes">' +
-    '<meta name="apple-mobile-web-app-title" content="SKT BPG">' +
+    '<meta name="apple-mobile-web-app-title" content="MERCU">' +
     '<script src="shim.js"><\/script>';
   function render(o) {
     var html = String(o.html || '');
@@ -74,7 +74,7 @@
       var o = {h: r.h, html: r.html, at: new Date().toISOString()};
       return putCached(o).then(function () { render(o); });
     }).catch(function (e) {
-      msg('Portal tidak dapat dimuatkan: ' + (e && e.message || e), true);
+      msg('MERCU tidak dapat dimuatkan: ' + (e && e.message || e), true);
     });
   });
 })();

@@ -1,6 +1,6 @@
-# Portal SKT BPG 2027 (PWA)
+# MERCU · SKT BPG 2027 (PWA)
 
-Pemuat aplikasi web progresif (PWA) bagi Portal SKT Bahagian Profesionalisme Guru, Kementerian Pendidikan.
+Pemuat aplikasi web progresif (PWA) bagi MERCU, sistem SKT Bahagian Profesionalisme Guru, Kementerian Pendidikan.
 
 - Antara muka dan data diambil terus daripada Google Apps Script portal; repo ini hanya mengandungi kulit PWA (manifest, service worker dan pemuat).
 - Boleh dipasang di telefon dan komputer ("Tambah ke Skrin Utama" / "Pasang aplikasi").

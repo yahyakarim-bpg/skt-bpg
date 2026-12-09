@@ -1,4 +1,4 @@
-/* Portal SKT BPG 2027 (PWA): ganti google.script.run dengan panggilan terus ke Apps Script.
+/* MERCU · SKT BPG 2027 (PWA): ganti google.script.run dengan panggilan terus ke Apps Script.
    Data yang dibaca disimpan dalam peranti. Tanpa internet, portal dibuka dalam mod baca sahaja. */
 (function () {
   'use strict';
@@ -64,7 +64,7 @@
     document.body.appendChild(b);
   };
 
-  var OFF_MSG = 'Tiada sambungan internet. Portal dalam mod baca sahaja; perubahan boleh disimpan apabila talian pulih.';
+  var OFF_MSG = 'Tiada sambungan internet. MERCU dalam mod baca sahaja; perubahan boleh disimpan apabila talian pulih.';
   var OFF_MSG_EN = 'No internet connection. The portal is read only; changes can be saved once you are back online.';
 
   function invoke(fn, args) {

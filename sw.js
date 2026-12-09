@@ -1,5 +1,5 @@
-/* Portal SKT BPG 2027: service worker (fail kulit, fon dan gambar disimpan untuk luar talian) */
-var V = 'skt-bpg-static-v1';
+/* MERCU · SKT BPG 2027: service worker (fail kulit, fon dan gambar disimpan untuk luar talian) */
+var V = 'skt-bpg-static-v2';
 var CORE = ['./', './index.html', './boot.js', './shim.js', './manifest.webmanifest',
   './icons/icon-32.png', './icons/icon-180.png', './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 var RT = 'skt-bpg-runtime';
