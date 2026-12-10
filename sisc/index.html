@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portal SISC+ Kebangsaan</title>
+<meta name="description" content="Portal Pengurusan SISC+ Kebangsaan — Bahagian Profesionalisme Guru, Kementerian Pendidikan">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0b2a5c">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SISC+">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<style>
+[hidden]{display:none!important}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{background:linear-gradient(180deg,#103c8c,#082152);color:#fff}
+#s{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:calc(24px + env(safe-area-inset-top)) 24px calc(24px + env(safe-area-inset-bottom));box-sizing:border-box;text-align:center}
+#s img{width:104px;height:104px;border-radius:24px;box-shadow:0 12px 34px rgba(0,0,0,.35)}
+h1{font-size:21px;margin:6px 0 0;font-weight:800;letter-spacing:.01em}
+.sub{font-size:13px;opacity:.85;line-height:1.5;max-width:340px}
+.bar{width:150px;height:4px;border-radius:4px;background:rgba(255,255,255,.22);overflow:hidden}
+.bar i{display:block;width:40%;height:100%;background:#e3b84a;border-radius:4px;animation:mv 1.1s ease-in-out infinite}
+@keyframes mv{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
+a.btn,button{font:inherit;font-weight:700;border:0;border-radius:12px;padding:12px 20px;background:#e3b84a;color:#0b2a5c;cursor:pointer;text-decoration:none;display:inline-block}
+.btn2{background:rgba(255,255,255,.14)!important;color:#fff!important}
+.card{background:#fff;color:#0b2a5c;border-radius:16px;padding:14px 16px;max-width:360px;text-align:left;font-size:13.5px;line-height:1.5;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.card b{display:block;font-size:15px;margin-bottom:4px}
+.card ol{margin:6px 0 0;padding-left:20px}
+small{font-size:11.5px;opacity:.7}
+@media (prefers-reduced-motion:reduce){.bar i{animation:none;width:100%}}
+</style>
+</head>
+<body>
+<div id="s">
+  <img src="icons/icon-512.png" alt="">
+  <h1>Portal SISC+ Kebangsaan</h1>
+  <div class="sub">Bahagian Profesionalisme Guru · Kementerian Pendidikan</div>
+  <div class="bar" id="bar"><i></i></div>
+  <div class="sub" id="msg">Membuka portal…</div>
+  <div id="act" hidden style="display:flex;flex-direction:column;gap:10px;align-items:center">
+    <a class="btn" id="buka" href="#">Buka Portal</a>
+    <button class="btn2" id="pasangB" hidden>Pasang aplikasi</button>
+  </div>
+  <div class="card" id="ios" hidden><b>Pasang di iPhone / iPad</b>Dalam <b style="display:inline;font-size:inherit">Safari</b>:<ol><li>Tekan butang <b style="display:inline;font-size:inherit">Kongsi</b> ⬆︎</li><li>Pilih <b style="display:inline;font-size:inherit">Tambah ke Skrin Utama</b></li><li>Tekan <b style="display:inline;font-size:inherit">Tambah</b></li></ol></div>
+  <div class="card" id="and" hidden><b>Pasang di Android</b>Dalam <b style="display:inline;font-size:inherit">Chrome</b>: menu ⋮ → <b style="display:inline;font-size:inherit">Pasang apl</b> / <b style="display:inline;font-size:inherit">Tambah ke skrin utama</b>.</div>
+  <small>Log masuk menggunakan akaun e-mel rasmi @moe.gov.my</small>
+</div>
+<script>
+(function () {
+  'use strict';
+  var EXEC = 'https://script.google.com/macros/s/AKfycbz7VeZGYqYwAUf99wxBEQeRXFL0NniTPu7GxWLmz4R5C0bKxIiffpjp8URomnm6he8teA/exec';
+  var q = location.search.replace(/([?&])sumber=pwa&?/, '$1').replace(/[?&]$/, '');
+  var url = EXEC + q;
+  var $ = function (id) { return document.getElementById(id); };
+  $('buka').href = url;
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js', {scope: './'}).catch(function () {});
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var ua = navigator.userAgent;
+  var ios = /iphone|ipad|ipod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  var android = /android/i.test(ua);
+
+  if (standalone) {               /* dibuka dari ikon skrin utama: terus ke portal */
+    setTimeout(function () { location.replace(url); }, 450);
+    setTimeout(function () { $('bar').hidden = true; $('msg').textContent = 'Tekan butang di bawah jika portal tidak terbuka.'; $('act').hidden = false; }, 4000);
+    return;
+  }
+  /* dibuka dalam pelayar: tawarkan pasang + buka */
+  $('bar').hidden = true;
+  $('msg').textContent = 'Pasang portal ini ke skrin utama telefon untuk akses pantas seperti aplikasi.';
+  $('act').hidden = false;
+  if (ios) $('ios').hidden = false; else if (android) $('and').hidden = false;
+  var dip = null;
+  addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); dip = e; $('pasangB').hidden = false; $('and').hidden = true; });
+  $('pasangB').onclick = function () { if (!dip) return; dip.prompt(); dip.userChoice.finally(function () { dip = null; $('pasangB').hidden = true; }); };
+  addEventListener('appinstalled', function () { $('pasangB').hidden = true; $('msg').textContent = 'Aplikasi telah dipasang. Buka melalui ikon SISC+ di skrin utama.'; });
+})();
+</script>
+</body>
+</html>
