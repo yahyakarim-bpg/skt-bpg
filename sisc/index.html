@@ -77,6 +77,20 @@ small{font-size:11.5px;opacity:.7}
     setTimeout(function () { if (!document.body.classList.contains('ok')) $('alt').hidden = false; }, 10000);
     f.src = url;
   }
+  /* Simpan sesi portal di sini (asal github.io) supaya log masuk kekal 30 hari walaupun portal dikemas kini */
+  addEventListener('message', function (e) {
+    if (!/^https:\/\/[a-z0-9-]+-script\.googleusercontent\.com$/.test(e.origin) || !e.data) return;
+    var d = e.data;
+    try {
+      if (d.t === 'sisc_tok') { if (d.v) localStorage.setItem('sisc_tok', d.v); else { localStorage.removeItem('sisc_tok'); localStorage.removeItem('sisc_at'); } }
+      else if (d.t === 'sisc_at') localStorage.setItem('sisc_at', String(d.v || Date.now()));
+      else if (d.t === 'sisc_tok_get') {
+        var at = +localStorage.getItem('sisc_at') || 0, v = localStorage.getItem('sisc_tok') || '';
+        if (v && at && Date.now() - at > 30 * 864e5) { v = ''; localStorage.removeItem('sisc_tok'); }
+        e.source.postMessage({t: 'sisc_tok', v: v, at: at}, e.origin);
+      }
+    } catch (x) {}
+  });
   $('buka').onclick = function (e) { e.preventDefault(); jalan(); };
   if (standalone) { jalan(); return; }
   /* dibuka dalam pelayar: tawarkan pasang + buka */
