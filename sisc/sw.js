@@ -1,6 +1,6 @@
 /* Portal SISC+ Kebangsaan: pekerja servis pelancar. Hanya fail pelancar disimpan;
    data portal sentiasa diambil terus daripada Google Apps Script dan tidak disimpan di peranti. */
-var V = 'sisc-shell-v2';
+var V = 'sisc-shell-v3';
 var CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-32.png', './icons/icon-180.png',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png'];
 self.addEventListener('install', function (e) {
